@@ -87,7 +87,7 @@ async def approve_payment(callback: CallbackQuery, bot: Bot):
 
         await bot.send_message(
             chat_id=sub.user_id,
-            text="✅ Оплата подтверждена! Доступ активирован на 30 дней.\n\n👉 Перейдите в бот: https://t.me/access_bot"
+            text="✅ Оплата подтверждена! Доступ активирован.\n\n👉 Перейдите в бот: https://t.me/access_bot"
         )
 
     await callback.answer("✅ Подтверждено")
