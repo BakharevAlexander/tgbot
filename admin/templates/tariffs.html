@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление тарифами</h2>
+<form method="post" action="/tariff" enctype="multipart/form-data">
+    <label for="key">Ключ (латиницей)</label>
+    <input type="text" name="key" id="key" required>
+
+    <label for="name">Название</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="price">Цена (₽)</label>
+    <input type="number" name="price" id="price" required>
+
+    <label for="instructions">Инструкция</label>
+    <textarea name="instructions" id="instructions" rows="4" required></textarea>
+
+    <label for="photo">Фото (опционально)</label>
+    <input type="file" name="photo" id="photo" accept=".jpg,.jpeg,.png">
+
+    <button type="submit">Добавить тариф</button>
+</form>
+
+<h3>Существующие тарифы</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Ключ</th>
+            <th>Название</th>
+            <th>Цена</th>
+            <th>Фото</th>
+            <th>Активен</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tariffs %}
+        <tr>
+            <td>{{ t.key }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.price }} ₽</td>
+            <td>{% if t.photo_path %}✅{% else %}—{% endif %}</td>
+            <td>{% if t.is_active %}✅{% else %}❌{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Генерация реферальной ссылки</h3>
+<form method="post" action="/reflink">
+    <label for="source">Источник (латиницей, без пробелов)</label>
+    <input type="text" name="source" id="source" required>
+    <button type="submit">Сгенерировать</button>
+</form>
+{% endblock %}

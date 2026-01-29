@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Экспорт данных</h2>
+<form method="post" action="/export/subscriptions.xlsx">
+    <button type="submit">Скачать Excel отчёт</button>
+</form>
+{% endblock %}
